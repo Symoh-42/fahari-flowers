@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-forest: #173a2c;
+  --color-forest-900: #0f271d;
+  --color-forest-800: #1e4636;
+  --color-forest-600: #2d5a45;
+  --color-forest-300: #8fb09c;
+  --color-forest-100: #dce8e0;
+  --color-botanical: #4e7d5b;
+  --color-sage: #a9bba6;
+  --color-ivory: #f6f1e7;
+  --color-sand: #efe8da;
+  --color-line: #e4dccb;
+  --color-blush: #e8c4ba;
+  --color-gold: #c6a667;
+  --color-gold-deep: #7a5f28;
+  --color-gold-100: #f1e6cf;
+  --color-charcoal: #22262a;
+  --color-stone: #5a5e61;
+
+  --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-heading: 'Manrope Variable', Manrope, system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ivory font-sans text-charcoal antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-gold-100);
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
+  }
+  .eyebrow {
+    @apply font-sans text-[11px] font-semibold tracking-[0.2em] text-gold-deep uppercase;
+  }
+  .display {
+    @apply font-display font-semibold leading-[1.02] tracking-[-0.005em];
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .card {
+    @apply border border-sand bg-white;
+  }
+  .leaf-corner {
+    border-radius: 0 5rem 0 5rem;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
