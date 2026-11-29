@@ -16,6 +16,11 @@ const About = lazy(() => import('./pages/About/AboutPage'))
 const Contact = lazy(() => import('./pages/Contact/ContactPage'))
 const Credits = lazy(() => import('./pages/Credits/CreditsPage'))
 const NotFound = lazy(() => import('./pages/NotFound'))
+const Experiences = lazy(() => import('./pages/Experiences/ExperiencesPage'))
+const FarmVisits = lazy(() => import('./pages/Experiences/FarmVisitsPage'))
+const FarmVisitDetail = lazy(() => import('./pages/Experiences/FarmVisitDetailPage'))
+const CustomerVisits = lazy(() => import('./pages/Experiences/CustomerVisitsPage'))
+const Gallery = lazy(() => import('./pages/Experiences/GalleryPage'))
 const Portal = {
   SignIn: lazy(() => import('./pages/BuyerDashboard/PortalPages').then((m) => ({ default: m.SignInPage }))),
   Overview: lazy(() => import('./pages/BuyerDashboard/PortalPages').then((m) => ({ default: m.OverviewPage }))),
@@ -50,6 +55,11 @@ const router = createBrowserRouter([
       { path: 'how-it-works', element: s(<HowItWorks />) },
       { path: 'growers', element: s(<Growers />) },
       { path: 'logistics', element: s(<Logistics />) },
+      { path: 'experiences', element: s(<Experiences />) },
+      { path: 'experiences/farm-visits', element: s(<FarmVisits />) },
+      { path: 'experiences/farm-visits/:slug', element: s(<FarmVisitDetail />) },
+      { path: 'experiences/customer-visits', element: s(<CustomerVisits />) },
+      { path: 'experiences/gallery', element: s(<Gallery />) },
       { path: 'about', element: s(<About />) },
       { path: 'contact', element: s(<Contact />) },
       { path: 'credits', element: s(<Credits />) },

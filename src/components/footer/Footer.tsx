@@ -61,7 +61,7 @@ export function Footer() {
           </ul>
           <p className="eyebrow mt-8 text-gold">Company</p>
           <ul className="mt-4 space-y-2.5 text-sm text-[#d8e0da]">
-            {[['/about', 'About Fahari'], ['/how-it-works', 'How it works'], ['/growers', 'For growers'], ['/logistics', 'Logistics & export'], ['/credits', 'Image credits']].map(([to, l]) => (
+            {[['/about', 'About Fahari'], ['/experiences', 'Events & experiences'], ['/experiences/gallery', 'Gallery'], ['/how-it-works', 'How it works'], ['/growers', 'For growers'], ['/logistics', 'Logistics & export'], ['/credits', 'Image credits']].map(([to, l]) => (
               <li key={to}><Link to={to} className="hover:text-ivory">{l}</Link></li>
             ))}
           </ul>

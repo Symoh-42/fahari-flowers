@@ -143,3 +143,79 @@ export interface DemoBuyer {
   preferredAirport: string
   preferredCurrency: CurrencyCode
 }
+
+// ---------------------------------------------------------------- Events & Experiences
+export type GalleryCategoryId =
+  | 'flower-farms'
+  | 'roses'
+  | 'other-varieties'
+  | 'harvesting'
+  | 'grading-quality'
+  | 'packaging'
+  | 'farm-visits'
+  | 'customer-visits'
+  | 'export-logistics'
+  | 'events-exhibitions'
+
+/** illustrative = reference/stock imagery; placeholder = photo still to be taken; authentic = genuine Fahari photo */
+export type ImageSource = 'illustrative' | 'placeholder' | 'authentic'
+
+export interface MediaImage {
+  id: string
+  src: string | null
+  alt: string
+  caption: string
+  category: GalleryCategoryId
+  source: ImageSource
+  date?: string
+  location?: string
+  /** relative height hint for the masonry grid */
+  ratio?: 'portrait' | 'landscape' | 'square'
+}
+
+export type FarmVisitTopic =
+  | 'Farm tour'
+  | 'Greenhouse visit'
+  | 'Rose cultivation'
+  | 'Flower harvesting'
+  | 'Grading & quality inspection'
+  | 'Sorting & packaging'
+  | 'Cold-chain preparation'
+
+export interface FarmVisit {
+  id: string
+  slug: string
+  title: string
+  farmName: string
+  county: string
+  date: string
+  summary: string
+  body: string[]
+  topics: FarmVisitTopic[]
+  cover: MediaImage
+  gallery: MediaImage[]
+  featured?: boolean
+  isSample: boolean
+}
+
+export type CustomerVisitCategory =
+  | 'International buyer visit'
+  | 'Customer meeting'
+  | 'Business delegation'
+  | 'Product presentation'
+  | 'Sourcing discussion'
+  | 'Industry networking'
+  | 'Trade exhibition'
+
+export interface CustomerVisit {
+  id: string
+  slug: string
+  title: string
+  category: CustomerVisitCategory
+  date: string
+  location: string
+  summary: string
+  cover: MediaImage
+  gallery: MediaImage[]
+  isSample: boolean
+}

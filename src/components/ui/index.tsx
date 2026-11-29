@@ -231,11 +231,11 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
   )
 }
 
-export function EmptyState({ icon, title, children, action }: { icon: ReactNode; title: string; children?: ReactNode; action?: ReactNode }) {
+export function EmptyState({ icon, title, children, action, as: H = 'h3' }: { icon: ReactNode; title: string; children?: ReactNode; action?: ReactNode; as?: 'h1' | 'h2' | 'h3' }) {
   return (
     <div className="card flex flex-col items-center px-6 py-16 text-center">
       <div className="flex h-14 w-14 items-center justify-center rounded-full bg-forest-100 text-forest">{icon}</div>
-      <h3 className="mt-5 font-heading text-xl font-bold text-forest">{title}</h3>
+      <H className="mt-5 font-heading text-xl font-bold text-forest">{title}</H>
       {children && <p className="mt-2 max-w-md text-stone">{children}</p>}
       {action && <div className="mt-6">{action}</div>}
     </div>

@@ -55,7 +55,7 @@ export default function ProductDetailsPage() {
   if (!product)
     return (
       <div className="container-x py-24">
-        <EmptyState icon={<Sprout size={24} />} title="This flower isn’t in the demo catalogue" action={<ButtonLink to="/flowers">Back to marketplace</ButtonLink>}>
+        <EmptyState icon={<Sprout size={24} />} title="This flower isn’t in the demo catalogue" as="h1" action={<ButtonLink to="/flowers">Back to marketplace</ButtonLink>}>
           The link may be out of date. Browse the full collection instead.
         </EmptyState>
       </div>

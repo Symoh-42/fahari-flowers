@@ -11,12 +11,28 @@ export const company = {
   registration: '[Company registration no.] · [KRA PIN]',
 }
 
-export const mainNav = [
+export interface NavItem {
+  to: string
+  label: string
+  description?: string
+  children?: NavItem[]
+}
+
+export const mainNav: NavItem[] = [
   { to: '/flowers', label: 'Explore Flowers' },
   { to: '/categories', label: 'Categories' },
   { to: '/how-it-works', label: 'How It Works' },
   { to: '/growers', label: 'For Growers' },
   { to: '/logistics', label: 'Logistics' },
+  {
+    to: '/experiences',
+    label: 'Events & Experiences',
+    children: [
+      { to: '/experiences/farm-visits', label: 'Farm Visits', description: 'The farms, growers and processes behind Kenyan flowers' },
+      { to: '/experiences/customer-visits', label: 'Customer Visits', description: 'Buyer visits, meetings, delegations and trade events' },
+      { to: '/experiences/gallery', label: 'Gallery', description: 'Flowers, farms, people and the journey to market' },
+    ],
+  },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
 ]
